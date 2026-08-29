@@ -1,0 +1,25 @@
+{
+  "name": "tree-sitter-doxa",
+  "version": "0.1.0",
+  "description": "Doxa grammar for tree-sitter",
+  "main": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "doxa",
+    "parser"
+  ],
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/hakimjonas/tree-sitter-doxa",
+  "dependencies": {
+    "tree-sitter-cli": "^0.25.10"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.doxa",
+      "file-types": [
+        "doxa"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

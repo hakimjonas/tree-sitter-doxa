@@ -1,0 +1,28 @@
+{
+  "grammars": [
+    {
+      "name": "doxa",
+      "scope": "source.doxa",
+      "path": ".",
+      "file-types": [
+        "doxa"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "GPL-3.0-or-later",
+    "description": "Doxa grammar for tree-sitter, generated from the rumil_grammars IR",
+    "links": {
+      "repository": "https://github.com/hakimjonas/tree-sitter-doxa"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}
