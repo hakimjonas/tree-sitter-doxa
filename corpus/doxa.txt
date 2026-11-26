@@ -444,16 +444,16 @@ fun f(x: Nat): Nat {struct x} = x
         left: (identifier [0, 32] - [0, 33])))))
 
 ==================
-fun with termination_by
+fun with decreases
 ==================
 
-fun f(x: Nat, y: Nat): Nat termination_by (x, y) = x
+fun f(x: Nat, y: Nat): Nat decreases (x, y) = x
 
 ---
 
 (source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 52]
-    (fun_declaration [0, 0] - [0, 52]
+  (fun_block [0, 0] - [0, 47]
+    (fun_declaration [0, 0] - [0, 47]
       name: (identifier [0, 4] - [0, 5])
       (value_parameters [0, 5] - [0, 21]
         (value_binder [0, 6] - [0, 12]
@@ -466,15 +466,11 @@ fun f(x: Nat, y: Nat): Nat termination_by (x, y) = x
             left: (identifier [0, 17] - [0, 20]))))
       return_type: (intersection_type [0, 23] - [0, 26]
         left: (identifier [0, 23] - [0, 26]))
-      (termination_by [0, 27] - [0, 48]
-        measure: (intersection_type [0, 42] - [0, 48]
-          left: (parenthesized_expression [0, 42] - [0, 48]
-            (intersection_type [0, 43] - [0, 44]
-              left: (identifier [0, 43] - [0, 44]))
-            (intersection_type [0, 46] - [0, 47]
-              left: (identifier [0, 46] - [0, 47])))))
-      body: (intersection_type [0, 51] - [0, 52]
-        left: (identifier [0, 51] - [0, 52])))))
+      (decreases [0, 27] - [0, 43]
+        measure: (identifier [0, 38] - [0, 39])
+        measure: (identifier [0, 41] - [0, 42]))
+      body: (intersection_type [0, 46] - [0, 47]
+        left: (identifier [0, 46] - [0, 47])))))
 
 ==================
 impl declaration

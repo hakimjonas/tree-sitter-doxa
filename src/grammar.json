@@ -451,7 +451,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "termination_by"
+              "name": "decreases"
             },
             {
               "type": "BLANK"
@@ -713,20 +713,49 @@
         }
       ]
     },
-    "termination_by": {
+    "decreases": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "termination_by"
+          "value": "decreases"
+        },
+        {
+          "type": "STRING",
+          "value": "("
         },
         {
           "type": "FIELD",
           "name": "measure",
           "content": {
-            "type": "SYMBOL",
-            "name": "_expr"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  ]
+                }
+              }
+            ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -2230,7 +2259,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "termination_by"
+              "name": "decreases"
             },
             {
               "type": "BLANK"
