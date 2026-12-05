@@ -6,17 +6,17 @@ val k: Nat -> Nat -> Nat = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 31]
-    name: (identifier [0, 4] - [0, 5])
-    type: (arrow_type [0, 7] - [0, 24]
-      domain: (identifier [0, 7] - [0, 10])
-      codomain: (arrow_type [0, 14] - [0, 24]
-        domain: (identifier [0, 14] - [0, 17])
-        codomain: (intersection_type [0, 21] - [0, 24]
-          left: (identifier [0, 21] - [0, 24]))))
-    body: (intersection_type [0, 27] - [0, 31]
-      left: (identifier [0, 27] - [0, 31]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (arrow_type
+      domain: (identifier)
+      codomain: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (identifier))))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 inline nested block comment
@@ -26,12 +26,12 @@ val x = zero /* trailing /* nested */ comment */
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 12]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 12]
-      left: (identifier [0, 8] - [0, 12])))
-  (block_comment [0, 13] - [0, 48]))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)))
+  (block_comment))
 
 ==================
 nested block comments
@@ -41,12 +41,12 @@ val x = zero /* outer /* inner */ still outer */
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 12]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 12]
-      left: (identifier [0, 8] - [0, 12])))
-  (block_comment [0, 13] - [0, 48]))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)))
+  (block_comment))
 
 ==================
 block expression with local vals
@@ -60,30 +60,30 @@ val block: Nat = {
 
 ---
 
-(source_file [0, 0] - [5, 0]
-  (val_declaration [0, 0] - [4, 1]
-    name: (identifier [0, 4] - [0, 9])
-    type: (intersection_type [0, 11] - [0, 14]
-      left: (identifier [0, 11] - [0, 14]))
-    body: (block_expr [0, 17] - [4, 1]
-      (local_val [1, 2] - [1, 19]
-        name: (identifier [1, 6] - [1, 7])
-        type: (intersection_type [1, 9] - [1, 12]
-          left: (identifier [1, 9] - [1, 12]))
-        value: (intersection_type [1, 15] - [1, 19]
-          left: (identifier [1, 15] - [1, 19])))
-      (local_val [2, 2] - [2, 21]
-        name: (identifier [2, 6] - [2, 7])
-        type: (intersection_type [2, 9] - [2, 12]
-          left: (identifier [2, 9] - [2, 12]))
-        value: (intersection_type [2, 15] - [2, 21]
-          left: (application [2, 15] - [2, 21]
-            (identifier [2, 15] - [2, 19])
-            (identifier [2, 20] - [2, 21]))))
-      result: (intersection_type [3, 2] - [3, 8]
-        left: (application [3, 2] - [3, 8]
-          (identifier [3, 2] - [3, 6])
-          (identifier [3, 7] - [3, 8]))))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (identifier))
+    body: (block_expr
+      (local_val
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier))
+        value: (intersection_type
+          left: (identifier)))
+      (local_val
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier))
+        value: (intersection_type
+          left: (application
+            (identifier)
+            (identifier))))
+      result: (intersection_type
+        left: (application
+          (identifier)
+          (identifier))))))
 
 ==================
 bracket application
@@ -93,16 +93,16 @@ val x = f[A] n
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 14]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 14]
-      left: (application [0, 8] - [0, 14]
-        (identifier [0, 8] - [0, 9])
-        (bracket_arguments [0, 9] - [0, 12]
-          (intersection_type [0, 10] - [0, 11]
-            left: (identifier [0, 10] - [0, 11])))
-        (identifier [0, 13] - [0, 14])))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (application
+        (identifier)
+        (bracket_arguments
+          (intersection_type
+            left: (identifier)))
+        (identifier)))))
 
 ==================
 indexed data declaration
@@ -115,55 +115,55 @@ data Vec[A: Type]: Nat -> Type {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (data_block [0, 0] - [3, 1]
-    (data_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 5] - [0, 8])
-      (explicit_type_parameters [0, 8] - [0, 17]
-        (type_binder [0, 9] - [0, 16]
-          name: (identifier [0, 9] - [0, 10])
-          type: (intersection_type [0, 12] - [0, 16]
-            left: (sort [0, 12] - [0, 16]))))
-      signature: (arrow_type [0, 19] - [0, 30]
-        domain: (identifier [0, 19] - [0, 22])
-        codomain: (intersection_type [0, 26] - [0, 30]
-          left: (sort [0, 26] - [0, 30])))
-      (constructor [1, 2] - [1, 19]
-        name: (identifier [1, 2] - [1, 6])
-        type: (intersection_type [1, 8] - [1, 19]
-          left: (application [1, 8] - [1, 19]
-            (identifier [1, 8] - [1, 11])
-            (bracket_arguments [1, 11] - [1, 14]
-              (intersection_type [1, 12] - [1, 13]
-                left: (identifier [1, 12] - [1, 13])))
-            (identifier [1, 15] - [1, 19]))))
-      (constructor [2, 2] - [2, 53]
-        name: (identifier [2, 2] - [2, 7])
-        type: (pi_type [2, 9] - [2, 53]
-          (parameter [2, 10] - [2, 16]
-            name: (identifier [2, 10] - [2, 11])
-            type: (intersection_type [2, 13] - [2, 16]
-              left: (identifier [2, 13] - [2, 16])))
-          codomain: (arrow_type [2, 21] - [2, 53]
-            domain: (identifier [2, 21] - [2, 22])
-            codomain: (arrow_type [2, 26] - [2, 53]
-              domain: (application [2, 26] - [2, 34]
-                (identifier [2, 26] - [2, 29])
-                (bracket_arguments [2, 29] - [2, 32]
-                  (intersection_type [2, 30] - [2, 31]
-                    left: (identifier [2, 30] - [2, 31])))
-                (identifier [2, 33] - [2, 34]))
-              codomain: (intersection_type [2, 38] - [2, 53]
-                left: (application [2, 38] - [2, 53]
-                  (identifier [2, 38] - [2, 41])
-                  (bracket_arguments [2, 41] - [2, 44]
-                    (intersection_type [2, 42] - [2, 43]
-                      left: (identifier [2, 42] - [2, 43])))
-                  (parenthesized_expression [2, 45] - [2, 53]
-                    (intersection_type [2, 46] - [2, 52]
-                      left: (application [2, 46] - [2, 52]
-                        (identifier [2, 46] - [2, 50])
-                        (identifier [2, 51] - [2, 52])))))))))))))
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      signature: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (sort)))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (application
+            (identifier)
+            (bracket_arguments
+              (intersection_type
+                left: (identifier)))
+            (identifier))))
+      (constructor
+        name: (identifier)
+        type: (pi_type
+          (parameter
+            name: (identifier)
+            type: (intersection_type
+              left: (identifier)))
+          codomain: (arrow_type
+            domain: (identifier)
+            codomain: (arrow_type
+              domain: (application
+                (identifier)
+                (bracket_arguments
+                  (intersection_type
+                    left: (identifier)))
+                (identifier))
+              codomain: (intersection_type
+                left: (application
+                  (identifier)
+                  (bracket_arguments
+                    (intersection_type
+                      left: (identifier)))
+                  (parenthesized_expression
+                    (intersection_type
+                      left: (application
+                        (identifier)
+                        (identifier)))))))))))))
 
 ==================
 data declaration with pipes
@@ -175,22 +175,22 @@ data Nat: Type {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (data_block [0, 0] - [2, 1]
-    (data_declaration [0, 0] - [2, 1]
-      name: (identifier [0, 5] - [0, 8])
-      signature: (intersection_type [0, 10] - [0, 14]
-        left: (sort [0, 10] - [0, 14]))
-      (constructor [1, 2] - [1, 11]
-        name: (identifier [1, 2] - [1, 6])
-        type: (intersection_type [1, 8] - [1, 11]
-          left: (identifier [1, 8] - [1, 11])))
-      (constructor [1, 14] - [1, 30]
-        name: (identifier [1, 14] - [1, 18])
-        type: (arrow_type [1, 20] - [1, 30]
-          domain: (identifier [1, 20] - [1, 23])
-          codomain: (intersection_type [1, 27] - [1, 30]
-            left: (identifier [1, 27] - [1, 30])))))))
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      signature: (intersection_type
+        left: (sort))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier)))
+      (constructor
+        name: (identifier)
+        type: (arrow_type
+          domain: (identifier)
+          codomain: (intersection_type
+            left: (identifier)))))))
 
 ==================
 product-form data declaration
@@ -203,25 +203,25 @@ data Point[A: Type]: Type {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (data_block [0, 0] - [3, 1]
-    (data_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 5] - [0, 10])
-      (explicit_type_parameters [0, 10] - [0, 19]
-        (type_binder [0, 11] - [0, 18]
-          name: (identifier [0, 11] - [0, 12])
-          type: (intersection_type [0, 14] - [0, 18]
-            left: (sort [0, 14] - [0, 18]))))
-      signature: (intersection_type [0, 21] - [0, 25]
-        left: (sort [0, 21] - [0, 25]))
-      (constructor [1, 2] - [1, 6]
-        name: (identifier [1, 2] - [1, 3])
-        type: (intersection_type [1, 5] - [1, 6]
-          left: (identifier [1, 5] - [1, 6])))
-      (constructor [2, 2] - [2, 6]
-        name: (identifier [2, 2] - [2, 3])
-        type: (intersection_type [2, 5] - [2, 6]
-          left: (identifier [2, 5] - [2, 6]))))))
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      signature: (intersection_type
+        left: (sort))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier)))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier))))))
 
 ==================
 data declaration with semicolons
@@ -234,22 +234,22 @@ data Nat: Type {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (data_block [0, 0] - [3, 1]
-    (data_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 5] - [0, 8])
-      signature: (intersection_type [0, 10] - [0, 14]
-        left: (sort [0, 10] - [0, 14]))
-      (constructor [1, 2] - [1, 11]
-        name: (identifier [1, 2] - [1, 6])
-        type: (intersection_type [1, 8] - [1, 11]
-          left: (identifier [1, 8] - [1, 11])))
-      (constructor [2, 2] - [2, 18]
-        name: (identifier [2, 2] - [2, 6])
-        type: (arrow_type [2, 8] - [2, 18]
-          domain: (identifier [2, 8] - [2, 11])
-          codomain: (intersection_type [2, 15] - [2, 18]
-            left: (identifier [2, 15] - [2, 18])))))))
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      signature: (intersection_type
+        left: (sort))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier)))
+      (constructor
+        name: (identifier)
+        type: (arrow_type
+          domain: (identifier)
+          codomain: (intersection_type
+            left: (identifier)))))))
 
 ==================
 field projection
@@ -259,12 +259,12 @@ val p = point.x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 15]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 15]
-      left: (identifier [0, 8] - [0, 13])
-      left: (identifier [0, 14] - [0, 15]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (identifier))))
 
 ==================
 dotted recursor reference
@@ -274,12 +274,12 @@ val r = Nat.ind
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 15]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 15]
-      left: (identifier [0, 8] - [0, 11])
-      left: (identifier [0, 12] - [0, 15]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (identifier))))
 
 ==================
 fun with block body
@@ -292,32 +292,32 @@ fun double(x: Nat): Nat {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (fun_block [0, 0] - [3, 1]
-    (fun_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 4] - [0, 10])
-      (value_parameters [0, 10] - [0, 18]
-        (value_binder [0, 11] - [0, 17]
-          name: (identifier [0, 11] - [0, 12])
-          type: (intersection_type [0, 14] - [0, 17]
-            left: (identifier [0, 14] - [0, 17]))))
-      return_type: (intersection_type [0, 20] - [0, 23]
-        left: (identifier [0, 20] - [0, 23]))
-      body: (block_expr [0, 24] - [3, 1]
-        (local_val [1, 2] - [1, 16]
-          name: (identifier [1, 6] - [1, 7])
-          type: (intersection_type [1, 9] - [1, 12]
-            left: (identifier [1, 9] - [1, 12]))
-          value: (intersection_type [1, 15] - [1, 16]
-            left: (identifier [1, 15] - [1, 16])))
-        result: (intersection_type [2, 2] - [2, 15]
-          left: (application [2, 2] - [2, 15]
-            (identifier [2, 2] - [2, 6])
-            (parenthesized_expression [2, 7] - [2, 15]
-              (intersection_type [2, 8] - [2, 14]
-                left: (application [2, 8] - [2, 14]
-                  (identifier [2, 8] - [2, 12])
-                  (identifier [2, 13] - [2, 14]))))))))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (block_expr
+        (local_val
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))
+          value: (intersection_type
+            left: (identifier)))
+        result: (intersection_type
+          left: (application
+            (identifier)
+            (parenthesized_expression
+              (intersection_type
+                left: (application
+                  (identifier)
+                  (identifier))))))))))
 
 ==================
 fun with constrained type parameters
@@ -327,25 +327,25 @@ fun f[A: Eq & Ord](x: A): A = x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 31]
-    (fun_declaration [0, 0] - [0, 31]
-      name: (identifier [0, 4] - [0, 5])
-      (explicit_type_parameters [0, 5] - [0, 18]
-        (type_binder [0, 6] - [0, 17]
-          name: (identifier [0, 6] - [0, 7])
-          type: (intersection_type [0, 9] - [0, 17]
-            left: (identifier [0, 9] - [0, 11])
-            right: (identifier [0, 14] - [0, 17]))))
-      (value_parameters [0, 18] - [0, 24]
-        (value_binder [0, 19] - [0, 23]
-          name: (identifier [0, 19] - [0, 20])
-          type: (intersection_type [0, 22] - [0, 23]
-            left: (identifier [0, 22] - [0, 23]))))
-      return_type: (intersection_type [0, 26] - [0, 27]
-        left: (identifier [0, 26] - [0, 27]))
-      body: (intersection_type [0, 30] - [0, 31]
-        left: (identifier [0, 30] - [0, 31])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)
+            right: (identifier))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 fun with empty parameter list
@@ -355,15 +355,15 @@ fun empty(): Nat = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 23]
-    (fun_declaration [0, 0] - [0, 23]
-      name: (identifier [0, 4] - [0, 9])
-      (value_parameters [0, 9] - [0, 11])
-      return_type: (intersection_type [0, 13] - [0, 16]
-        left: (identifier [0, 13] - [0, 16]))
-      body: (intersection_type [0, 19] - [0, 23]
-        left: (identifier [0, 19] - [0, 23])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters)
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 fun with explicit type parameters
@@ -373,24 +373,24 @@ fun id[A: Type](x: A): A = x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 28]
-    (fun_declaration [0, 0] - [0, 28]
-      name: (identifier [0, 4] - [0, 6])
-      (explicit_type_parameters [0, 6] - [0, 15]
-        (type_binder [0, 7] - [0, 14]
-          name: (identifier [0, 7] - [0, 8])
-          type: (intersection_type [0, 10] - [0, 14]
-            left: (sort [0, 10] - [0, 14]))))
-      (value_parameters [0, 15] - [0, 21]
-        (value_binder [0, 16] - [0, 20]
-          name: (identifier [0, 16] - [0, 17])
-          type: (intersection_type [0, 19] - [0, 20]
-            left: (identifier [0, 19] - [0, 20]))))
-      return_type: (intersection_type [0, 23] - [0, 24]
-        left: (identifier [0, 23] - [0, 24]))
-      body: (intersection_type [0, 27] - [0, 28]
-        left: (identifier [0, 27] - [0, 28])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 fun with implicit type parameters
@@ -400,24 +400,24 @@ fun idImplicit{A: Type}(x: A): A = x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 36]
-    (fun_declaration [0, 0] - [0, 36]
-      name: (identifier [0, 4] - [0, 14])
-      (implicit_type_parameters [0, 14] - [0, 23]
-        (type_binder [0, 15] - [0, 22]
-          name: (identifier [0, 15] - [0, 16])
-          type: (intersection_type [0, 18] - [0, 22]
-            left: (sort [0, 18] - [0, 22]))))
-      (value_parameters [0, 23] - [0, 29]
-        (value_binder [0, 24] - [0, 28]
-          name: (identifier [0, 24] - [0, 25])
-          type: (intersection_type [0, 27] - [0, 28]
-            left: (identifier [0, 27] - [0, 28]))))
-      return_type: (intersection_type [0, 31] - [0, 32]
-        left: (identifier [0, 31] - [0, 32]))
-      body: (intersection_type [0, 35] - [0, 36]
-        left: (identifier [0, 35] - [0, 36])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (implicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 fun with struct annotation
@@ -427,21 +427,21 @@ fun f(x: Nat): Nat {struct x} = x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 33]
-    (fun_declaration [0, 0] - [0, 33]
-      name: (identifier [0, 4] - [0, 5])
-      (value_parameters [0, 5] - [0, 13]
-        (value_binder [0, 6] - [0, 12]
-          name: (identifier [0, 6] - [0, 7])
-          type: (intersection_type [0, 9] - [0, 12]
-            left: (identifier [0, 9] - [0, 12]))))
-      return_type: (intersection_type [0, 15] - [0, 18]
-        left: (identifier [0, 15] - [0, 18]))
-      (struct_annotation [0, 19] - [0, 29]
-        param: (identifier [0, 27] - [0, 28]))
-      body: (intersection_type [0, 32] - [0, 33]
-        left: (identifier [0, 32] - [0, 33])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      (struct_annotation
+        param: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 fun with decreases
@@ -451,26 +451,28 @@ fun f(x: Nat, y: Nat): Nat decreases (x, y) = x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 47]
-    (fun_declaration [0, 0] - [0, 47]
-      name: (identifier [0, 4] - [0, 5])
-      (value_parameters [0, 5] - [0, 21]
-        (value_binder [0, 6] - [0, 12]
-          name: (identifier [0, 6] - [0, 7])
-          type: (intersection_type [0, 9] - [0, 12]
-            left: (identifier [0, 9] - [0, 12])))
-        (value_binder [0, 14] - [0, 20]
-          name: (identifier [0, 14] - [0, 15])
-          type: (intersection_type [0, 17] - [0, 20]
-            left: (identifier [0, 17] - [0, 20]))))
-      return_type: (intersection_type [0, 23] - [0, 26]
-        left: (identifier [0, 23] - [0, 26]))
-      (decreases [0, 27] - [0, 43]
-        measure: (identifier [0, 38] - [0, 39])
-        measure: (identifier [0, 41] - [0, 42]))
-      body: (intersection_type [0, 46] - [0, 47]
-        left: (identifier [0, 46] - [0, 47])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      (decreases
+        measure: (intersection_type
+          left: (identifier))
+        measure: (intersection_type
+          left: (identifier)))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 impl declaration
@@ -482,29 +484,29 @@ impl Semigroup[Nat] {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (impl_declaration [0, 0] - [2, 1]
-    name: (identifier [0, 5] - [0, 14])
-    (intersection_type [0, 15] - [0, 18]
-      left: (identifier [0, 15] - [0, 18]))
-    (impl_method [1, 2] - [1, 46]
-      name: (identifier [1, 6] - [1, 13])
-      (value_parameters [1, 13] - [1, 29]
-        (value_binder [1, 14] - [1, 20]
-          name: (identifier [1, 14] - [1, 15])
-          type: (intersection_type [1, 17] - [1, 20]
-            left: (identifier [1, 17] - [1, 20])))
-        (value_binder [1, 22] - [1, 28]
-          name: (identifier [1, 22] - [1, 23])
-          type: (intersection_type [1, 25] - [1, 28]
-            left: (identifier [1, 25] - [1, 28]))))
-      return_type: (intersection_type [1, 31] - [1, 34]
-        left: (identifier [1, 31] - [1, 34]))
-      body: (intersection_type [1, 37] - [1, 45]
-        left: (application [1, 37] - [1, 45]
-          (identifier [1, 37] - [1, 41])
-          (identifier [1, 42] - [1, 43])
-          (identifier [1, 44] - [1, 45]))))))
+(source_file
+  (impl_declaration
+    name: (identifier)
+    (intersection_type
+      left: (identifier))
+    (impl_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (application
+          (identifier)
+          (identifier)
+          (identifier))))))
 
 ==================
 aliased import
@@ -514,10 +516,10 @@ import "nat.doxa" as N
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (import_declaration [0, 0] - [0, 22]
-    path: (import_path [0, 7] - [0, 17])
-    alias: (identifier [0, 21] - [0, 22])))
+(source_file
+  (import_declaration
+    path: (import_path)
+    alias: (identifier)))
 
 ==================
 selective aliased import
@@ -527,13 +529,13 @@ import "nat.doxa" { Nat, zero } as N
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (import_declaration [0, 0] - [0, 36]
-    path: (import_path [0, 7] - [0, 17])
-    (import_items [0, 18] - [0, 31]
-      (identifier [0, 20] - [0, 23])
-      (identifier [0, 25] - [0, 29]))
-    alias: (identifier [0, 35] - [0, 36])))
+(source_file
+  (import_declaration
+    path: (import_path)
+    (import_items
+      (identifier)
+      (identifier))
+    alias: (identifier)))
 
 ==================
 plain import
@@ -543,9 +545,9 @@ import "nat.doxa"
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (import_declaration [0, 0] - [0, 17]
-    path: (import_path [0, 7] - [0, 17])))
+(source_file
+  (import_declaration
+    path: (import_path)))
 
 ==================
 selective import
@@ -555,12 +557,12 @@ import "nat.doxa" { Nat, zero }
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (import_declaration [0, 0] - [0, 31]
-    path: (import_path [0, 7] - [0, 17])
-    (import_items [0, 18] - [0, 31]
-      (identifier [0, 20] - [0, 23])
-      (identifier [0, 25] - [0, 29]))))
+(source_file
+  (import_declaration
+    path: (import_path)
+    (import_items
+      (identifier)
+      (identifier))))
 
 ==================
 explicit lambda
@@ -570,30 +572,30 @@ val f: (A: Type) -> A -> A = (A: Type) => (x: A) => x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 53]
-    name: (identifier [0, 4] - [0, 5])
-    type: (pi_type [0, 7] - [0, 26]
-      (parameter [0, 8] - [0, 15]
-        name: (identifier [0, 8] - [0, 9])
-        type: (intersection_type [0, 11] - [0, 15]
-          left: (sort [0, 11] - [0, 15])))
-      codomain: (arrow_type [0, 20] - [0, 26]
-        domain: (identifier [0, 20] - [0, 21])
-        codomain: (intersection_type [0, 25] - [0, 26]
-          left: (identifier [0, 25] - [0, 26]))))
-    body: (lambda_expr [0, 29] - [0, 53]
-      (parameter [0, 30] - [0, 37]
-        name: (identifier [0, 30] - [0, 31])
-        type: (intersection_type [0, 33] - [0, 37]
-          left: (sort [0, 33] - [0, 37])))
-      body: (lambda_expr [0, 42] - [0, 53]
-        (parameter [0, 43] - [0, 47]
-          name: (identifier [0, 43] - [0, 44])
-          type: (intersection_type [0, 46] - [0, 47]
-            left: (identifier [0, 46] - [0, 47])))
-        body: (intersection_type [0, 52] - [0, 53]
-          left: (identifier [0, 52] - [0, 53]))))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort)))
+      codomain: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (identifier))))
+    body: (lambda_expr
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort)))
+      body: (lambda_expr
+        (parameter
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        body: (intersection_type
+          left: (identifier))))))
 
 ==================
 implicit lambda
@@ -603,30 +605,30 @@ val g: {A: Type} -> A -> A = {A: Type} => (x: A) => x
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 53]
-    name: (identifier [0, 4] - [0, 5])
-    type: (pi_type [0, 7] - [0, 26]
-      (parameter [0, 8] - [0, 15]
-        name: (identifier [0, 8] - [0, 9])
-        type: (intersection_type [0, 11] - [0, 15]
-          left: (sort [0, 11] - [0, 15])))
-      codomain: (arrow_type [0, 20] - [0, 26]
-        domain: (identifier [0, 20] - [0, 21])
-        codomain: (intersection_type [0, 25] - [0, 26]
-          left: (identifier [0, 25] - [0, 26]))))
-    body: (lambda_expr [0, 29] - [0, 53]
-      (parameter [0, 30] - [0, 37]
-        name: (identifier [0, 30] - [0, 31])
-        type: (intersection_type [0, 33] - [0, 37]
-          left: (sort [0, 33] - [0, 37])))
-      body: (lambda_expr [0, 42] - [0, 53]
-        (parameter [0, 43] - [0, 47]
-          name: (identifier [0, 43] - [0, 44])
-          type: (intersection_type [0, 46] - [0, 47]
-            left: (identifier [0, 46] - [0, 47])))
-        body: (intersection_type [0, 52] - [0, 53]
-          left: (identifier [0, 52] - [0, 53]))))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort)))
+      codomain: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (identifier))))
+    body: (lambda_expr
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort)))
+      body: (lambda_expr
+        (parameter
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        body: (intersection_type
+          left: (identifier))))))
 
 ==================
 lift expression
@@ -636,17 +638,17 @@ val l = lift(f, proof) q
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 24]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 24]
-      left: (application [0, 8] - [0, 24]
-        (lift_expression [0, 8] - [0, 22]
-          function: (intersection_type [0, 13] - [0, 14]
-            left: (identifier [0, 13] - [0, 14]))
-          proof: (intersection_type [0, 16] - [0, 21]
-            left: (identifier [0, 16] - [0, 21])))
-        (identifier [0, 23] - [0, 24])))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (application
+        (lift_expression
+          function: (intersection_type
+            left: (identifier))
+          proof: (intersection_type
+            left: (identifier)))
+        (identifier)))))
 
 ==================
 line comment
@@ -657,12 +659,12 @@ val x = zero
 
 ---
 
-(source_file [0, 0] - [2, 0]
-  (line_comment [0, 0] - [0, 15])
-  (val_declaration [1, 0] - [1, 12]
-    name: (identifier [1, 4] - [1, 5])
-    body: (intersection_type [1, 8] - [1, 12]
-      left: (identifier [1, 8] - [1, 12]))))
+(source_file
+  (line_comment)
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 nested match
@@ -678,39 +680,39 @@ fun f(n: Nat): Nat = match n {
 
 ---
 
-(source_file [0, 0] - [7, 0]
-  (fun_block [0, 0] - [6, 1]
-    (fun_declaration [0, 0] - [6, 1]
-      name: (identifier [0, 4] - [0, 5])
-      (value_parameters [0, 5] - [0, 13]
-        (value_binder [0, 6] - [0, 12]
-          name: (identifier [0, 6] - [0, 7])
-          type: (intersection_type [0, 9] - [0, 12]
-            left: (identifier [0, 9] - [0, 12]))))
-      return_type: (intersection_type [0, 15] - [0, 18]
-        left: (identifier [0, 15] - [0, 18]))
-      body: (match_expression [0, 21] - [6, 1]
-        scrutinee: (intersection_type [0, 27] - [0, 28]
-          left: (identifier [0, 27] - [0, 28]))
-        (match_arm [1, 2] - [1, 19]
-          constructor: (identifier [1, 7] - [1, 11])
-          body: (intersection_type [1, 15] - [1, 19]
-            left: (identifier [1, 15] - [1, 19])))
-        (match_arm [2, 2] - [5, 3]
-          constructor: (identifier [2, 7] - [2, 11])
-          (identifier [2, 12] - [2, 13])
-          body: (match_expression [2, 17] - [5, 3]
-            scrutinee: (intersection_type [2, 23] - [2, 24]
-              left: (identifier [2, 23] - [2, 24]))
-            (match_arm [3, 4] - [3, 21]
-              constructor: (identifier [3, 9] - [3, 13])
-              body: (intersection_type [3, 17] - [3, 21]
-                left: (identifier [3, 17] - [3, 21])))
-            (match_arm [4, 4] - [4, 20]
-              constructor: (identifier [4, 9] - [4, 13])
-              (identifier [4, 14] - [4, 15])
-              body: (intersection_type [4, 19] - [4, 20]
-                left: (identifier [4, 19] - [4, 20])))))))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (match_expression
+        scrutinee: (intersection_type
+          left: (identifier))
+        (match_arm
+          constructor: (identifier)
+          body: (intersection_type
+            left: (identifier)))
+        (match_arm
+          constructor: (identifier)
+          (identifier)
+          body: (match_expression
+            scrutinee: (intersection_type
+              left: (identifier))
+            (match_arm
+              constructor: (identifier)
+              body: (intersection_type
+                left: (identifier)))
+            (match_arm
+              constructor: (identifier)
+              (identifier)
+              body: (intersection_type
+                left: (identifier)))))))))
 
 ==================
 match expression
@@ -723,36 +725,36 @@ fun len(as: List): Nat = match as {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (fun_block [0, 0] - [3, 1]
-    (fun_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 4] - [0, 7])
-      (value_parameters [0, 7] - [0, 17]
-        (value_binder [0, 8] - [0, 16]
-          name: (identifier [0, 8] - [0, 10])
-          type: (intersection_type [0, 12] - [0, 16]
-            left: (identifier [0, 12] - [0, 16]))))
-      return_type: (intersection_type [0, 19] - [0, 22]
-        left: (identifier [0, 19] - [0, 22]))
-      body: (match_expression [0, 25] - [3, 1]
-        scrutinee: (intersection_type [0, 31] - [0, 33]
-          left: (identifier [0, 31] - [0, 33]))
-        (match_arm [1, 2] - [1, 18]
-          constructor: (identifier [1, 7] - [1, 10])
-          body: (intersection_type [1, 14] - [1, 18]
-            left: (identifier [1, 14] - [1, 18])))
-        (match_arm [2, 2] - [2, 37]
-          constructor: (identifier [2, 7] - [2, 11])
-          (identifier [2, 12] - [2, 13])
-          (identifier [2, 14] - [2, 18])
-          body: (intersection_type [2, 22] - [2, 37]
-            left: (application [2, 22] - [2, 37]
-              (identifier [2, 22] - [2, 26])
-              (parenthesized_expression [2, 27] - [2, 37]
-                (intersection_type [2, 28] - [2, 36]
-                  left: (application [2, 28] - [2, 36]
-                    (identifier [2, 28] - [2, 31])
-                    (identifier [2, 32] - [2, 36])))))))))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (match_expression
+        scrutinee: (intersection_type
+          left: (identifier))
+        (match_arm
+          constructor: (identifier)
+          body: (intersection_type
+            left: (identifier)))
+        (match_arm
+          constructor: (identifier)
+          (identifier)
+          (identifier)
+          body: (intersection_type
+            left: (application
+              (identifier)
+              (parenthesized_expression
+                (intersection_type
+                  left: (application
+                    (identifier)
+                    (identifier)))))))))))
 
 ==================
 match with returning motive
@@ -765,38 +767,38 @@ fun len(as: List): Nat = match as returning Nat {
 
 ---
 
-(source_file [0, 0] - [4, 0]
-  (fun_block [0, 0] - [3, 1]
-    (fun_declaration [0, 0] - [3, 1]
-      name: (identifier [0, 4] - [0, 7])
-      (value_parameters [0, 7] - [0, 17]
-        (value_binder [0, 8] - [0, 16]
-          name: (identifier [0, 8] - [0, 10])
-          type: (intersection_type [0, 12] - [0, 16]
-            left: (identifier [0, 12] - [0, 16]))))
-      return_type: (intersection_type [0, 19] - [0, 22]
-        left: (identifier [0, 19] - [0, 22]))
-      body: (match_expression [0, 25] - [3, 1]
-        scrutinee: (intersection_type [0, 31] - [0, 33]
-          left: (identifier [0, 31] - [0, 33]))
-        motive: (intersection_type [0, 44] - [0, 47]
-          left: (identifier [0, 44] - [0, 47]))
-        (match_arm [1, 2] - [1, 18]
-          constructor: (identifier [1, 7] - [1, 10])
-          body: (intersection_type [1, 14] - [1, 18]
-            left: (identifier [1, 14] - [1, 18])))
-        (match_arm [2, 2] - [2, 37]
-          constructor: (identifier [2, 7] - [2, 11])
-          (identifier [2, 12] - [2, 13])
-          (identifier [2, 14] - [2, 18])
-          body: (intersection_type [2, 22] - [2, 37]
-            left: (application [2, 22] - [2, 37]
-              (identifier [2, 22] - [2, 26])
-              (parenthesized_expression [2, 27] - [2, 37]
-                (intersection_type [2, 28] - [2, 36]
-                  left: (application [2, 28] - [2, 36]
-                    (identifier [2, 28] - [2, 31])
-                    (identifier [2, 32] - [2, 36])))))))))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (match_expression
+        scrutinee: (intersection_type
+          left: (identifier))
+        motive: (intersection_type
+          left: (identifier))
+        (match_arm
+          constructor: (identifier)
+          body: (intersection_type
+            left: (identifier)))
+        (match_arm
+          constructor: (identifier)
+          (identifier)
+          (identifier)
+          body: (intersection_type
+            left: (application
+              (identifier)
+              (parenthesized_expression
+                (intersection_type
+                  left: (application
+                    (identifier)
+                    (identifier)))))))))))
 
 ==================
 wildcard arm
@@ -808,23 +810,23 @@ fun f(xs: List): Nat = match xs {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (fun_block [0, 0] - [2, 1]
-    (fun_declaration [0, 0] - [2, 1]
-      name: (identifier [0, 4] - [0, 5])
-      (value_parameters [0, 5] - [0, 15]
-        (value_binder [0, 6] - [0, 14]
-          name: (identifier [0, 6] - [0, 8])
-          type: (intersection_type [0, 10] - [0, 14]
-            left: (identifier [0, 10] - [0, 14]))))
-      return_type: (intersection_type [0, 17] - [0, 20]
-        left: (identifier [0, 17] - [0, 20]))
-      body: (match_expression [0, 23] - [2, 1]
-        scrutinee: (intersection_type [0, 29] - [0, 31]
-          left: (identifier [0, 29] - [0, 31]))
-        (match_arm [1, 2] - [1, 16]
-          body: (intersection_type [1, 12] - [1, 16]
-            left: (identifier [1, 12] - [1, 16])))))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (match_expression
+        scrutinee: (intersection_type
+          left: (identifier))
+        (match_arm
+          body: (intersection_type
+            left: (identifier)))))))
 
 ==================
 mutual data declarations
@@ -839,34 +841,34 @@ data Tree: Type {
 
 ---
 
-(source_file [0, 0] - [6, 0]
-  (data_block [0, 0] - [5, 1]
-    (data_declaration [0, 0] - [2, 1]
-      name: (identifier [0, 5] - [0, 9])
-      signature: (intersection_type [0, 11] - [0, 15]
-        left: (sort [0, 11] - [0, 15]))
-      (constructor [1, 2] - [1, 23]
-        name: (identifier [1, 2] - [1, 7])
-        type: (arrow_type [1, 9] - [1, 23]
-          domain: (identifier [1, 9] - [1, 15])
-          codomain: (intersection_type [1, 19] - [1, 23]
-            left: (identifier [1, 19] - [1, 23])))))
-    (data_declaration [2, 6] - [5, 1]
-      name: (identifier [2, 11] - [2, 17])
-      signature: (intersection_type [2, 19] - [2, 23]
-        left: (sort [2, 19] - [2, 23]))
-      (constructor [3, 2] - [3, 14]
-        name: (identifier [3, 2] - [3, 6])
-        type: (intersection_type [3, 8] - [3, 14]
-          left: (identifier [3, 8] - [3, 14])))
-      (constructor [4, 2] - [4, 33]
-        name: (identifier [4, 2] - [4, 7])
-        type: (arrow_type [4, 9] - [4, 33]
-          domain: (identifier [4, 9] - [4, 13])
-          codomain: (arrow_type [4, 17] - [4, 33]
-            domain: (identifier [4, 17] - [4, 23])
-            codomain: (intersection_type [4, 27] - [4, 33]
-              left: (identifier [4, 27] - [4, 33]))))))))
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      signature: (intersection_type
+        left: (sort))
+      (constructor
+        name: (identifier)
+        type: (arrow_type
+          domain: (identifier)
+          codomain: (intersection_type
+            left: (identifier)))))
+    (data_declaration
+      name: (identifier)
+      signature: (intersection_type
+        left: (sort))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier)))
+      (constructor
+        name: (identifier)
+        type: (arrow_type
+          domain: (identifier)
+          codomain: (arrow_type
+            domain: (identifier)
+            codomain: (intersection_type
+              left: (identifier))))))))
 
 ==================
 mutual fun with bare and-continuation
@@ -876,30 +878,30 @@ fun even(n: Nat): Bool = n and odd(m: Nat): Bool = m
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (fun_block [0, 0] - [0, 52]
-    (fun_declaration [0, 0] - [0, 26]
-      name: (identifier [0, 4] - [0, 8])
-      (value_parameters [0, 8] - [0, 16]
-        (value_binder [0, 9] - [0, 15]
-          name: (identifier [0, 9] - [0, 10])
-          type: (intersection_type [0, 12] - [0, 15]
-            left: (identifier [0, 12] - [0, 15]))))
-      return_type: (intersection_type [0, 18] - [0, 22]
-        left: (identifier [0, 18] - [0, 22]))
-      body: (intersection_type [0, 25] - [0, 26]
-        left: (identifier [0, 25] - [0, 26])))
-    (fun_member [0, 31] - [0, 52]
-      name: (identifier [0, 31] - [0, 34])
-      (value_parameters [0, 34] - [0, 42]
-        (value_binder [0, 35] - [0, 41]
-          name: (identifier [0, 35] - [0, 36])
-          type: (intersection_type [0, 38] - [0, 41]
-            left: (identifier [0, 38] - [0, 41]))))
-      return_type: (intersection_type [0, 44] - [0, 48]
-        left: (identifier [0, 44] - [0, 48]))
-      body: (intersection_type [0, 51] - [0, 52]
-        left: (identifier [0, 51] - [0, 52])))))
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))
+    (fun_member
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 nested application
@@ -909,21 +911,21 @@ val y = f (g (h x))
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 19]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 19]
-      left: (application [0, 8] - [0, 19]
-        (identifier [0, 8] - [0, 9])
-        (parenthesized_expression [0, 10] - [0, 19]
-          (intersection_type [0, 11] - [0, 18]
-            left: (application [0, 11] - [0, 18]
-              (identifier [0, 11] - [0, 12])
-              (parenthesized_expression [0, 13] - [0, 18]
-                (intersection_type [0, 14] - [0, 17]
-                  left: (application [0, 14] - [0, 17]
-                    (identifier [0, 14] - [0, 15])
-                    (identifier [0, 16] - [0, 17])))))))))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (application
+        (identifier)
+        (parenthesized_expression
+          (intersection_type
+            left: (application
+              (identifier)
+              (parenthesized_expression
+                (intersection_type
+                  left: (application
+                    (identifier)
+                    (identifier)))))))))))
 
 ==================
 pi type
@@ -933,23 +935,23 @@ val h: (x: Nat) -> Vec[A] n = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 34]
-    name: (identifier [0, 4] - [0, 5])
-    type: (pi_type [0, 7] - [0, 27]
-      (parameter [0, 8] - [0, 14]
-        name: (identifier [0, 8] - [0, 9])
-        type: (intersection_type [0, 11] - [0, 14]
-          left: (identifier [0, 11] - [0, 14])))
-      codomain: (intersection_type [0, 19] - [0, 27]
-        left: (application [0, 19] - [0, 27]
-          (identifier [0, 19] - [0, 22])
-          (bracket_arguments [0, 22] - [0, 25]
-            (intersection_type [0, 23] - [0, 24]
-              left: (identifier [0, 23] - [0, 24])))
-          (identifier [0, 26] - [0, 27]))))
-    body: (intersection_type [0, 30] - [0, 34]
-      left: (identifier [0, 30] - [0, 34]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (identifier)))
+      codomain: (intersection_type
+        left: (application
+          (identifier)
+          (bracket_arguments
+            (intersection_type
+              left: (identifier)))
+          (identifier))))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 quotient and mk
@@ -959,17 +961,17 @@ val q: Quot(Nat, R) = mk zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 29]
-    name: (identifier [0, 4] - [0, 5])
-    type: (quot_expression [0, 7] - [0, 19]
-      carrier: (intersection_type [0, 12] - [0, 15]
-        left: (identifier [0, 12] - [0, 15]))
-      relation: (intersection_type [0, 17] - [0, 18]
-        left: (identifier [0, 17] - [0, 18])))
-    body: (mk_expression [0, 22] - [0, 29]
-      value: (intersection_type [0, 25] - [0, 29]
-        left: (identifier [0, 25] - [0, 29])))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (quot_expression
+      carrier: (intersection_type
+        left: (identifier))
+      relation: (intersection_type
+        left: (identifier)))
+    body: (mk_expression
+      value: (intersection_type
+        left: (identifier)))))
 
 ==================
 Prop sort
@@ -979,13 +981,13 @@ val s: Prop = P
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 15]
-    name: (identifier [0, 4] - [0, 5])
-    type: (intersection_type [0, 7] - [0, 11]
-      left: (sort [0, 7] - [0, 11]))
-    body: (intersection_type [0, 14] - [0, 15]
-      left: (identifier [0, 14] - [0, 15]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 SProp sort
@@ -995,13 +997,13 @@ val t: SProp = P
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 16]
-    name: (identifier [0, 4] - [0, 5])
-    type: (intersection_type [0, 7] - [0, 12]
-      left: (sort [0, 7] - [0, 12]))
-    body: (intersection_type [0, 15] - [0, 16]
-      left: (identifier [0, 15] - [0, 16]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 tactic block with alternatives
@@ -1013,20 +1015,20 @@ theorem t : Eq Nat zero zero := by {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (theorem_declaration [0, 0] - [2, 1]
-    name: (identifier [0, 8] - [0, 9])
-    type: (intersection_type [0, 12] - [0, 28]
-      left: (application [0, 12] - [0, 28]
-        (identifier [0, 12] - [0, 14])
-        (identifier [0, 15] - [0, 18])
-        (identifier [0, 19] - [0, 23])
-        (identifier [0, 24] - [0, 28])))
-    proof: (by_block [0, 32] - [2, 1]
-      (tactic_alternative [1, 2] - [1, 6]
-        (tactic [1, 2] - [1, 6]))
-      (tactic_alternative [1, 9] - [1, 16]
-        (tactic [1, 9] - [1, 16])))))
+(source_file
+  (theorem_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (application
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)))
+    proof: (by_block
+      (tactic_alternative
+        (tactic))
+      (tactic_alternative
+        (tactic)))))
 
 ==================
 tactic block with sequencing
@@ -1038,32 +1040,32 @@ theorem t : (A: Type) -> (x: A) -> Eq A x x := by {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (theorem_declaration [0, 0] - [2, 1]
-    name: (identifier [0, 8] - [0, 9])
-    type: (pi_type [0, 12] - [0, 43]
-      (parameter [0, 13] - [0, 20]
-        name: (identifier [0, 13] - [0, 14])
-        type: (intersection_type [0, 16] - [0, 20]
-          left: (sort [0, 16] - [0, 20])))
-      codomain: (pi_type [0, 25] - [0, 43]
-        (parameter [0, 26] - [0, 30]
-          name: (identifier [0, 26] - [0, 27])
-          type: (intersection_type [0, 29] - [0, 30]
-            left: (identifier [0, 29] - [0, 30])))
-        codomain: (intersection_type [0, 35] - [0, 43]
-          left: (application [0, 35] - [0, 43]
-            (identifier [0, 35] - [0, 37])
-            (identifier [0, 38] - [0, 39])
-            (identifier [0, 40] - [0, 41])
-            (identifier [0, 42] - [0, 43])))))
-    proof: (by_block [0, 47] - [2, 1]
-      (tactic_alternative [1, 2] - [1, 24]
-        (tactic [1, 2] - [1, 9]
-          (identifier [1, 8] - [1, 9]))
-        (tactic [1, 11] - [1, 18]
-          (identifier [1, 17] - [1, 18]))
-        (tactic [1, 20] - [1, 24])))))
+(source_file
+  (theorem_declaration
+    name: (identifier)
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort)))
+      codomain: (pi_type
+        (parameter
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        codomain: (intersection_type
+          left: (application
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)))))
+    proof: (by_block
+      (tactic_alternative
+        (tactic
+          (identifier))
+        (tactic
+          (identifier))
+        (tactic)))))
 
 ==================
 theorem with by block
@@ -1073,18 +1075,18 @@ theorem refl_zero : Eq Nat zero zero := by { refl }
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (theorem_declaration [0, 0] - [0, 51]
-    name: (identifier [0, 8] - [0, 17])
-    type: (intersection_type [0, 20] - [0, 36]
-      left: (application [0, 20] - [0, 36]
-        (identifier [0, 20] - [0, 22])
-        (identifier [0, 23] - [0, 26])
-        (identifier [0, 27] - [0, 31])
-        (identifier [0, 32] - [0, 36])))
-    proof: (by_block [0, 40] - [0, 51]
-      (tactic_alternative [0, 45] - [0, 49]
-        (tactic [0, 45] - [0, 49])))))
+(source_file
+  (theorem_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (application
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)))
+    proof: (by_block
+      (tactic_alternative
+        (tactic)))))
 
 ==================
 theorem with direct proof
@@ -1094,19 +1096,19 @@ theorem t : Eq Nat zero zero = refl zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (theorem_declaration [0, 0] - [0, 40]
-    name: (identifier [0, 8] - [0, 9])
-    type: (intersection_type [0, 12] - [0, 28]
-      left: (application [0, 12] - [0, 28]
-        (identifier [0, 12] - [0, 14])
-        (identifier [0, 15] - [0, 18])
-        (identifier [0, 19] - [0, 23])
-        (identifier [0, 24] - [0, 28])))
-    proof: (intersection_type [0, 31] - [0, 40]
-      left: (application [0, 31] - [0, 40]
-        (identifier [0, 31] - [0, 35])
-        (identifier [0, 36] - [0, 40])))))
+(source_file
+  (theorem_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (application
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)))
+    proof: (intersection_type
+      left: (application
+        (identifier)
+        (identifier)))))
 
 ==================
 type alias
@@ -1116,11 +1118,11 @@ type Alias = Nat
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (type_alias [0, 0] - [0, 16]
-    name: (identifier [0, 5] - [0, 10])
-    body: (intersection_type [0, 13] - [0, 16]
-      left: (identifier [0, 13] - [0, 16]))))
+(source_file
+  (type_alias
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 typeclass with default method body
@@ -1132,29 +1134,29 @@ typeclass Semigroup[A: Type] {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (typeclass_declaration [0, 0] - [2, 1]
-    name: (identifier [0, 10] - [0, 19])
-    (explicit_type_parameters [0, 19] - [0, 28]
-      (type_binder [0, 20] - [0, 27]
-        name: (identifier [0, 20] - [0, 21])
-        type: (intersection_type [0, 23] - [0, 27]
-          left: (sort [0, 23] - [0, 27]))))
-    (class_method [1, 2] - [1, 33]
-      name: (identifier [1, 6] - [1, 13])
-      (value_parameters [1, 13] - [1, 25]
-        (value_binder [1, 14] - [1, 18]
-          name: (identifier [1, 14] - [1, 15])
-          type: (intersection_type [1, 17] - [1, 18]
-            left: (identifier [1, 17] - [1, 18])))
-        (value_binder [1, 20] - [1, 24]
-          name: (identifier [1, 20] - [1, 21])
-          type: (intersection_type [1, 23] - [1, 24]
-            left: (identifier [1, 23] - [1, 24]))))
-      return_type: (intersection_type [1, 27] - [1, 28]
-        left: (identifier [1, 27] - [1, 28]))
-      body: (intersection_type [1, 31] - [1, 32]
-        left: (identifier [1, 31] - [1, 32])))))
+(source_file
+  (typeclass_declaration
+    name: (identifier)
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort))))
+    (class_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
 
 ==================
 typeclass with superclass
@@ -1166,32 +1168,32 @@ typeclass Ord[A: Type]: Eq[A] {
 
 ---
 
-(source_file [0, 0] - [3, 0]
-  (typeclass_declaration [0, 0] - [2, 1]
-    name: (identifier [0, 10] - [0, 13])
-    (explicit_type_parameters [0, 13] - [0, 22]
-      (type_binder [0, 14] - [0, 21]
-        name: (identifier [0, 14] - [0, 15])
-        type: (intersection_type [0, 17] - [0, 21]
-          left: (sort [0, 17] - [0, 21]))))
-    superclass: (intersection_type [0, 24] - [0, 29]
-      left: (identifier [0, 24] - [0, 26])
-      left: (bracket_arguments [0, 26] - [0, 29]
-        (intersection_type [0, 27] - [0, 28]
-          left: (identifier [0, 27] - [0, 28]))))
-    (class_method [1, 2] - [1, 31]
-      name: (identifier [1, 6] - [1, 13])
-      (value_parameters [1, 13] - [1, 25]
-        (value_binder [1, 14] - [1, 18]
-          name: (identifier [1, 14] - [1, 15])
-          type: (intersection_type [1, 17] - [1, 18]
-            left: (identifier [1, 17] - [1, 18])))
-        (value_binder [1, 20] - [1, 24]
-          name: (identifier [1, 20] - [1, 21])
-          type: (intersection_type [1, 23] - [1, 24]
-            left: (identifier [1, 23] - [1, 24]))))
-      return_type: (intersection_type [1, 27] - [1, 30]
-        left: (identifier [1, 27] - [1, 30])))))
+(source_file
+  (typeclass_declaration
+    name: (identifier)
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort))))
+    superclass: (intersection_type
+      left: (identifier)
+      left: (bracket_arguments
+        (intersection_type
+          left: (identifier))))
+    (class_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier)))))
 
 ==================
 universe level
@@ -1201,14 +1203,14 @@ val u: Type 1 = Type
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 20]
-    name: (identifier [0, 4] - [0, 5])
-    type: (intersection_type [0, 7] - [0, 13]
-      left: (sort [0, 7] - [0, 13]
-        (number [0, 12] - [0, 13])))
-    body: (intersection_type [0, 16] - [0, 20]
-      left: (sort [0, 16] - [0, 20]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (number)))
+    body: (intersection_type
+      left: (sort))))
 
 ==================
 opaque val declaration
@@ -1218,13 +1220,13 @@ opaque val secret: Nat = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 29]
-    name: (identifier [0, 11] - [0, 17])
-    type: (intersection_type [0, 19] - [0, 22]
-      left: (identifier [0, 19] - [0, 22]))
-    body: (intersection_type [0, 25] - [0, 29]
-      left: (identifier [0, 25] - [0, 29]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (identifier))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 val declaration with type
@@ -1234,13 +1236,13 @@ val x: Nat = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 17]
-    name: (identifier [0, 4] - [0, 5])
-    type: (intersection_type [0, 7] - [0, 10]
-      left: (identifier [0, 7] - [0, 10]))
-    body: (intersection_type [0, 13] - [0, 17]
-      left: (identifier [0, 13] - [0, 17]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (identifier))
+    body: (intersection_type
+      left: (identifier))))
 
 ==================
 val declaration without type
@@ -1250,8 +1252,57 @@ val x = zero
 
 ---
 
-(source_file [0, 0] - [1, 0]
-  (val_declaration [0, 0] - [0, 12]
-    name: (identifier [0, 4] - [0, 5])
-    body: (intersection_type [0, 8] - [0, 12]
-      left: (identifier [0, 8] - [0, 12]))))
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier))))
+
+==================
+fun with decreasing_by and returning
+==================
+
+fun f(m: Nat): Nat decreases (m) decreasing_by {
+  exact h
+  } = match m returning Nat {
+  case zero => zero
+  case succ k => f k
+}
+
+---
+
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      (decreases
+        measure: (intersection_type
+          left: (identifier)))
+      (decreasing_by
+        (tactic_alternative
+          (tactic
+            (intersection_type
+              left: (identifier)))))
+      body: (match_expression
+        scrutinee: (intersection_type
+          left: (identifier))
+        motive: (intersection_type
+          left: (identifier))
+        (match_arm
+          constructor: (identifier)
+          body: (intersection_type
+            left: (identifier)))
+        (match_arm
+          constructor: (identifier)
+          (identifier)
+          body: (intersection_type
+            left: (application
+              (identifier)
+              (identifier))))))))
