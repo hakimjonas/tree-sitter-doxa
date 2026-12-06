@@ -2,7 +2,7 @@
 right-associative arrows
 ==================
 
-val k: Nat -> Nat -> Nat = zero
+val k: Nat -> Nat -> Nat := zero
 
 ---
 
@@ -22,7 +22,7 @@ val k: Nat -> Nat -> Nat = zero
 inline nested block comment
 ==================
 
-val x = zero /* trailing /* nested */ comment */
+val x := zero /* trailing /* nested */ comment */
 
 ---
 
@@ -37,7 +37,7 @@ val x = zero /* trailing /* nested */ comment */
 nested block comments
 ==================
 
-val x = zero /* outer /* inner */ still outer */
+val x := zero /* outer /* inner */ still outer */
 
 ---
 
@@ -52,9 +52,9 @@ val x = zero /* outer /* inner */ still outer */
 block expression with local vals
 ==================
 
-val block: Nat = {
-  val a: Nat = zero;
-  val b: Nat = succ a;
+val block: Nat := {
+  val a: Nat := zero;
+  val b: Nat := succ a;
   succ b
 }
 
@@ -89,7 +89,7 @@ val block: Nat = {
 bracket application
 ==================
 
-val x = f[A] n
+val x := f[A] n
 
 ---
 
@@ -255,7 +255,7 @@ data Nat: Type {
 field projection
 ==================
 
-val p = point.x
+val p := point.x
 
 ---
 
@@ -270,7 +270,7 @@ val p = point.x
 dotted recursor reference
 ==================
 
-val r = Nat.ind
+val r := Nat.ind
 
 ---
 
@@ -286,7 +286,7 @@ fun with block body
 ==================
 
 fun double(x: Nat): Nat {
-  val y: Nat = x;
+  val y: Nat := x;
   succ (succ y)
 }
 
@@ -323,7 +323,7 @@ fun double(x: Nat): Nat {
 fun with constrained type parameters
 ==================
 
-fun f[A: Eq & Ord](x: A): A = x
+fun f[A: Eq & Ord](x: A): A := x
 
 ---
 
@@ -351,7 +351,7 @@ fun f[A: Eq & Ord](x: A): A = x
 fun with empty parameter list
 ==================
 
-fun empty(): Nat = zero
+fun empty(): Nat := zero
 
 ---
 
@@ -369,7 +369,7 @@ fun empty(): Nat = zero
 fun with explicit type parameters
 ==================
 
-fun id[A: Type](x: A): A = x
+fun id[A: Type](x: A): A := x
 
 ---
 
@@ -396,7 +396,7 @@ fun id[A: Type](x: A): A = x
 fun with implicit type parameters
 ==================
 
-fun idImplicit{A: Type}(x: A): A = x
+fun idImplicit{A: Type}(x: A): A := x
 
 ---
 
@@ -423,7 +423,7 @@ fun idImplicit{A: Type}(x: A): A = x
 fun with struct annotation
 ==================
 
-fun f(x: Nat): Nat {struct x} = x
+fun f(x: Nat): Nat {struct x} := x
 
 ---
 
@@ -447,7 +447,7 @@ fun f(x: Nat): Nat {struct x} = x
 fun with decreases
 ==================
 
-fun f(x: Nat, y: Nat): Nat decreases (x, y) = x
+fun f(x: Nat, y: Nat): Nat decreases (x, y) := x
 
 ---
 
@@ -479,7 +479,7 @@ impl declaration
 ==================
 
 impl Semigroup[Nat] {
-  fun combine(x: Nat, y: Nat): Nat = plus x y;
+  fun combine(x: Nat, y: Nat): Nat := plus x y;
 }
 
 ---
@@ -568,7 +568,7 @@ import "nat.doxa" { Nat, zero }
 explicit lambda
 ==================
 
-val f: (A: Type) -> A -> A = (A: Type) => (x: A) => x
+val f: (A: Type) -> A -> A := (A: Type) => (x: A) => x
 
 ---
 
@@ -601,7 +601,7 @@ val f: (A: Type) -> A -> A = (A: Type) => (x: A) => x
 implicit lambda
 ==================
 
-val g: {A: Type} -> A -> A = {A: Type} => (x: A) => x
+val g: {A: Type} -> A -> A := {A: Type} => (x: A) => x
 
 ---
 
@@ -634,7 +634,7 @@ val g: {A: Type} -> A -> A = {A: Type} => (x: A) => x
 lift expression
 ==================
 
-val l = lift(f, proof) q
+val l := lift(f, proof) q
 
 ---
 
@@ -655,7 +655,7 @@ line comment
 ==================
 
 // line comment
-val x = zero
+val x := zero
 
 ---
 
@@ -670,7 +670,7 @@ val x = zero
 nested match
 ==================
 
-fun f(n: Nat): Nat = match n {
+fun f(n: Nat): Nat := match n {
   case zero => zero
   case succ m => match m {
     case zero => zero
@@ -718,7 +718,7 @@ fun f(n: Nat): Nat = match n {
 match expression
 ==================
 
-fun len(as: List): Nat = match as {
+fun len(as: List): Nat := match as {
   case nil => zero
   case cons x rest => succ (len rest)
 }
@@ -760,7 +760,7 @@ fun len(as: List): Nat = match as {
 match with returning motive
 ==================
 
-fun len(as: List): Nat = match as returning Nat {
+fun len(as: List): Nat := match as returning Nat {
   case nil => zero
   case cons x rest => succ (len rest)
 }
@@ -804,7 +804,7 @@ fun len(as: List): Nat = match as returning Nat {
 wildcard arm
 ==================
 
-fun f(xs: List): Nat = match xs {
+fun f(xs: List): Nat := match xs {
   case _ => zero
 }
 
@@ -874,7 +874,7 @@ data Tree: Type {
 mutual fun with bare and-continuation
 ==================
 
-fun even(n: Nat): Bool = n and odd(m: Nat): Bool = m
+fun even(n: Nat): Bool := n and odd(m: Nat): Bool := m
 
 ---
 
@@ -907,7 +907,7 @@ fun even(n: Nat): Bool = n and odd(m: Nat): Bool = m
 nested application
 ==================
 
-val y = f (g (h x))
+val y := f (g (h x))
 
 ---
 
@@ -931,7 +931,7 @@ val y = f (g (h x))
 pi type
 ==================
 
-val h: (x: Nat) -> Vec[A] n = zero
+val h: (x: Nat) -> Vec[A] n := zero
 
 ---
 
@@ -957,7 +957,7 @@ val h: (x: Nat) -> Vec[A] n = zero
 quotient and mk
 ==================
 
-val q: Quot(Nat, R) = mk zero
+val q: Quot(Nat, R) := mk zero
 
 ---
 
@@ -977,7 +977,7 @@ val q: Quot(Nat, R) = mk zero
 Prop sort
 ==================
 
-val s: Prop = P
+val s: Prop := P
 
 ---
 
@@ -993,7 +993,7 @@ val s: Prop = P
 SProp sort
 ==================
 
-val t: SProp = P
+val t: SProp := P
 
 ---
 
@@ -1092,7 +1092,7 @@ theorem refl_zero : Eq Nat zero zero := by { refl }
 theorem with direct proof
 ==================
 
-theorem t : Eq Nat zero zero = refl zero
+theorem t : Eq Nat zero zero := refl zero
 
 ---
 
@@ -1129,7 +1129,7 @@ typeclass with default method body
 ==================
 
 typeclass Semigroup[A: Type] {
-  fun combine(x: A, y: A): A = x;
+  fun combine(x: A, y: A): A := x;
 }
 
 ---
@@ -1199,7 +1199,7 @@ typeclass Ord[A: Type]: Eq[A] {
 universe level
 ==================
 
-val u: Type 1 = Type
+val u: Type 1 := Type
 
 ---
 
@@ -1216,7 +1216,7 @@ val u: Type 1 = Type
 opaque val declaration
 ==================
 
-opaque val secret: Nat = zero
+opaque val secret: Nat := zero
 
 ---
 
@@ -1232,7 +1232,7 @@ opaque val secret: Nat = zero
 val declaration with type
 ==================
 
-val x: Nat = zero
+val x: Nat := zero
 
 ---
 
@@ -1248,7 +1248,7 @@ val x: Nat = zero
 val declaration without type
 ==================
 
-val x = zero
+val x := zero
 
 ---
 
@@ -1264,7 +1264,7 @@ fun with decreasing_by and returning
 
 fun f(m: Nat): Nat decreases (m) decreasing_by {
   exact h
-  } = match m returning Nat {
+  } := match m returning Nat {
   case zero => zero
   case succ k => f k
 }
@@ -1306,3 +1306,48 @@ fun f(m: Nat): Nat decreases (m) decreasing_by {
             left: (application
               (identifier)
               (identifier))))))))
+
+==================
+definition separator
+==================
+
+val x: Nat := zero
+
+---
+
+(source_file
+  (val_declaration
+    (identifier)
+    (intersection_type
+      (identifier))
+    (intersection_type
+      (identifier))))
+
+==================
+equality type
+==================
+
+val eq: (a: Nat) -> (b: Nat) -> a = b := proof
+
+---
+
+(source_file
+  (val_declaration
+    (identifier)
+    (pi_type
+      (parameter
+        (identifier)
+        (intersection_type
+          (identifier)))
+      (pi_type
+        (parameter
+          (identifier)
+          (intersection_type
+            (identifier)))
+        (equality
+          (intersection_type
+            (identifier))
+          (intersection_type
+            (identifier)))))
+    (intersection_type
+      (identifier))))
