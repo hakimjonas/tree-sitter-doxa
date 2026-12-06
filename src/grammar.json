@@ -1272,6 +1272,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "append_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "comparison"
         },
         {
@@ -2667,7 +2671,7 @@
     },
     "multiplication": {
       "type": "PREC_LEFT",
-      "value": 6,
+      "value": 7,
       "content": {
         "type": "SEQ",
         "members": [
@@ -2688,7 +2692,7 @@
     },
     "addition": {
       "type": "PREC_LEFT",
-      "value": 5,
+      "value": 6,
       "content": {
         "type": "SEQ",
         "members": [
@@ -2823,6 +2827,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "append_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "comparison"
         },
         {
@@ -2838,6 +2846,27 @@
           "name": "sort"
         }
       ]
+    },
+    "append_expression": {
+      "type": "PREC_RIGHT",
+      "value": 5,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_expr"
+          },
+          {
+            "type": "STRING",
+            "value": "++"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_expr"
+          }
+        ]
+      }
     }
   },
   "extras": [

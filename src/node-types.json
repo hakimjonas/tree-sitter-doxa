@@ -12,6 +12,113 @@
           "named": true
         },
         {
+          "type": "append_expression",
+          "named": true
+        },
+        {
+          "type": "application",
+          "named": true
+        },
+        {
+          "type": "arrow_type",
+          "named": true
+        },
+        {
+          "type": "block_expr",
+          "named": true
+        },
+        {
+          "type": "bracket_arguments",
+          "named": true
+        },
+        {
+          "type": "by_block",
+          "named": true
+        },
+        {
+          "type": "calc_expression",
+          "named": true
+        },
+        {
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "equality",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "intersection_type",
+          "named": true
+        },
+        {
+          "type": "lambda_expr",
+          "named": true
+        },
+        {
+          "type": "lift_expression",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "mk_expression",
+          "named": true
+        },
+        {
+          "type": "multiplication",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pi_type",
+          "named": true
+        },
+        {
+          "type": "quot_expression",
+          "named": true
+        },
+        {
+          "type": "quot_ind_expression",
+          "named": true
+        },
+        {
+          "type": "quot_sound_expression",
+          "named": true
+        },
+        {
+          "type": "sort",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "append_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
+          "named": true
+        },
+        {
           "type": "application",
           "named": true
         },
@@ -143,6 +250,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -284,6 +395,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -391,6 +506,10 @@
       "types": [
         {
           "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
           "named": true
         },
         {
@@ -528,6 +647,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -619,6 +742,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -720,6 +847,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -817,6 +948,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -925,6 +1060,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -1046,6 +1185,10 @@
           "named": true
         },
         {
+          "type": "append_expression",
+          "named": true
+        },
+        {
           "type": "application",
           "named": true
         },
@@ -1156,6 +1299,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -1292,6 +1439,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -1418,6 +1569,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -1530,6 +1685,10 @@
       "types": [
         {
           "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
           "named": true
         },
         {
@@ -1674,6 +1833,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -1779,6 +1942,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -1916,6 +2083,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -2021,6 +2192,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -2165,6 +2340,10 @@
           "named": true
         },
         {
+          "type": "append_expression",
+          "named": true
+        },
+        {
           "type": "application",
           "named": true
         },
@@ -2280,6 +2459,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -2385,6 +2568,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -2642,6 +2829,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -2756,6 +2947,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -2851,6 +3046,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -2968,6 +3167,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -3063,6 +3266,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -3177,6 +3384,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -3304,6 +3515,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -3399,6 +3614,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -3516,6 +3735,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -3613,6 +3836,10 @@
       "types": [
         {
           "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
           "named": true
         },
         {
@@ -3733,6 +3960,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -3830,6 +4061,10 @@
       "types": [
         {
           "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
           "named": true
         },
         {
@@ -3933,6 +4168,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -4050,6 +4289,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -4145,6 +4388,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -4252,6 +4499,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -4353,6 +4604,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -4549,6 +4804,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -4647,6 +4906,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -4739,6 +5002,10 @@
       "types": [
         {
           "type": "addition",
+          "named": true
+        },
+        {
+          "type": "append_expression",
           "named": true
         },
         {
@@ -4874,6 +5141,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -4969,6 +5240,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -5073,6 +5348,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -5200,6 +5479,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -5311,6 +5594,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -5436,6 +5723,10 @@
             "named": true
           },
           {
+            "type": "append_expression",
+            "named": true
+          },
+          {
             "type": "application",
             "named": true
           },
@@ -5541,6 +5832,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -5659,6 +5954,10 @@
           },
           {
             "type": "addition",
+            "named": true
+          },
+          {
+            "type": "append_expression",
             "named": true
           },
           {
@@ -5782,6 +6081,10 @@
   },
   {
     "type": "+",
+    "named": false
+  },
+  {
+    "type": "++",
     "named": false
   },
   {

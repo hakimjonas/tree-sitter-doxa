@@ -1351,3 +1351,45 @@ val eq: (a: Nat) -> (b: Nat) -> a = b := proof
             (identifier)))))
     (intersection_type
       (identifier))))
+
+==================
+append notation
+==================
+
+val xs: List Nat := nil
+val ys: List Nat := nil
+val zs: List Nat := xs ++ ys ++ zs
+
+---
+
+(source_file
+  (val_declaration
+    (identifier)
+    (intersection_type
+      (application
+        (identifier)
+        (identifier)))
+    (intersection_type
+      (identifier)))
+  (val_declaration
+    (identifier)
+    (intersection_type
+      (application
+        (identifier)
+        (identifier)))
+    (intersection_type
+      (identifier)))
+  (val_declaration
+    (identifier)
+    (intersection_type
+      (application
+        (identifier)
+        (identifier)))
+    (append_expression
+      (intersection_type
+        (identifier))
+      (append_expression
+        (intersection_type
+          (identifier))
+        (intersection_type
+          (identifier))))))
