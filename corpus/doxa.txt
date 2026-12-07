@@ -1393,3 +1393,109 @@ val zs: List Nat := xs ++ ys ++ zs
           (identifier))
         (intersection_type
           (identifier))))))
+
+==================
+impl with explicit and implicit type parameters
+==================
+
+impl [A: Monoid]{n: Nat} Monoid[Vec A n] {
+  fun multiply(xs: Vec A n, ys: Vec A n): Vec A n := xs;
+}
+
+---
+
+(source_file
+  (impl_declaration
+    (explicit_type_parameters
+      (type_binder
+        (identifier)
+        (intersection_type
+          (identifier))))
+    (implicit_type_parameters
+      (type_binder
+        (identifier)
+        (intersection_type
+          (identifier))))
+    (identifier)
+    (intersection_type
+      (application
+        (identifier)
+        (identifier)
+        (identifier)))
+    (impl_method
+      (identifier)
+      (value_parameters
+        (value_binder
+          (identifier)
+          (intersection_type
+            (application
+              (identifier)
+              (identifier)
+              (identifier))))
+        (value_binder
+          (identifier)
+          (intersection_type
+            (application
+              (identifier)
+              (identifier)
+              (identifier)))))
+      (intersection_type
+        (application
+          (identifier)
+          (identifier)
+          (identifier)))
+      (intersection_type
+        (identifier)))))
+
+==================
+impl with implicit and explicit type parameters
+==================
+
+impl {A: Monoid}[n: Nat] Monoid[Vec A n] {
+  fun multiply(xs: Vec A n, ys: Vec A n): Vec A n := xs;
+}
+
+---
+
+(source_file
+  (impl_declaration
+    (implicit_type_parameters
+      (type_binder
+        (identifier)
+        (intersection_type
+          (identifier))))
+    (explicit_type_parameters
+      (type_binder
+        (identifier)
+        (intersection_type
+          (identifier))))
+    (identifier)
+    (intersection_type
+      (application
+        (identifier)
+        (identifier)
+        (identifier)))
+    (impl_method
+      (identifier)
+      (value_parameters
+        (value_binder
+          (identifier)
+          (intersection_type
+            (application
+              (identifier)
+              (identifier)
+              (identifier))))
+        (value_binder
+          (identifier)
+          (intersection_type
+            (application
+              (identifier)
+              (identifier)
+              (identifier)))))
+      (intersection_type
+        (application
+          (identifier)
+          (identifier)
+          (identifier)))
+      (intersection_type
+        (identifier)))))
