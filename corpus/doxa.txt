@@ -1499,3 +1499,437 @@ impl {A: Monoid}[n: Nat] Monoid[Vec A n] {
           (identifier)))
       (intersection_type
         (identifier)))))
+
+==================
+declaration level parameters
+==================
+
+val id.{u}: (A: Type (u)) -> A -> A := (A: Type (u)) => (x: A) => x
+type Id.{u} = (A: Type (u)) -> A -> A
+theorem reflId.{u}: (A: Type (u)) -> (x: A) -> Eq A x x := by { refl }
+fun f.{u}[A: Type (u)](x: A): A := x
+data Box.{u}[A: Type (u)]: Type (u) {
+  box: (x: A) -> Box A;
+}
+typeclass C.{u}[A: Type (u)] {
+  fun m(x: A): A;
+}
+impl.{u}[A: Type (u)] Show[A] {
+  fun show(x: A): A := x;
+}
+
+---
+
+(source_file
+  (val_declaration
+    name: (identifier)
+    level_parameters: (level_parameters
+      (identifier))
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier))))))
+      codomain: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (identifier))))
+    body: (lambda_expr
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier))))))
+      body: (lambda_expr
+        (parameter
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        body: (intersection_type
+          left: (identifier)))))
+  (type_alias
+    name: (identifier)
+    level_parameters: (level_parameters
+      (identifier))
+    body: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier))))))
+      codomain: (arrow_type
+        domain: (identifier)
+        codomain: (intersection_type
+          left: (identifier)))))
+  (theorem_declaration
+    name: (identifier)
+    level_parameters: (level_parameters
+      (identifier))
+    type: (pi_type
+      (parameter
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier))))))
+      codomain: (pi_type
+        (parameter
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier)))
+        codomain: (intersection_type
+          left: (application
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)))))
+    proof: (by_block
+      (tactic_alternative
+        (tactic))))
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier))))
+  (data_block
+    (data_declaration
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      signature: (intersection_type
+        left: (sort
+          (level_expression
+            (level_atom
+              (identifier)))))
+      (constructor
+        name: (identifier)
+        type: (pi_type
+          (parameter
+            name: (identifier)
+            type: (intersection_type
+              left: (identifier)))
+          codomain: (intersection_type
+            left: (application
+              (identifier)
+              (identifier)))))))
+  (typeclass_declaration
+    name: (identifier)
+    level_parameters: (level_parameters
+      (identifier))
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier)))))))
+    (class_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))))
+  (impl_declaration
+    level_parameters: (level_parameters
+      (identifier))
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort
+            (level_expression
+              (level_atom
+                (identifier)))))))
+    name: (identifier)
+    (intersection_type
+      left: (identifier))
+    (impl_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
+
+==================
+level expressions
+==================
+
+val a: Type 5 := Type
+val b: Type u := Type
+val c: Type (succ (max u v)) := Type
+val d: Type (imax u v) := Type
+
+---
+
+(source_file
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (number)))
+    body: (intersection_type
+      left: (sort)))
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (identifier)))
+    body: (intersection_type
+      left: (sort)))
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (level_expression
+          (level_succ
+            (level_atom
+              (level_expression
+                (level_max
+                  (level_atom
+                    (identifier))
+                  (level_atom
+                    (identifier)))))))))
+    body: (intersection_type
+      left: (sort)))
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (level_expression
+          (level_imax
+            (level_atom
+              (identifier))
+            (level_atom
+              (identifier))))))
+    body: (intersection_type
+      left: (sort))))
+
+==================
+explicit level applications
+==================
+
+val a := id.{0}
+val b := f.{succ u}
+val c := A.B.rec.{u}
+val d := List.{u}[A]
+
+---
+
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (level_arguments
+        (level_expression
+          (level_atom
+            (number))))))
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (level_arguments
+        (level_expression
+          (level_succ
+            (level_atom
+              (identifier)))))))
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (identifier)
+      left: (identifier)
+      left: (level_arguments
+        (level_expression
+          (level_atom
+            (identifier))))))
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (identifier)
+      left: (level_arguments
+        (level_expression
+          (level_atom
+            (identifier))))
+      left: (bracket_arguments
+        (intersection_type
+          left: (identifier))))))
+
+==================
+mutual declaration level parameters
+==================
+
+fun f.{u}[A: Type (u)](x: A): A := x and g.{v}[A: Type (v)](x: A): A := x
+
+---
+
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))
+    (fun_member
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
+
+==================
+mutual data level parameters
+==================
+
+data D.{u}[A: Type (u)]: Type (u) { d: D A; } and data E.{v}[A: Type (v)]: Type (v) { e: E A; }
+
+---
+
+(source_file
+  (data_block
+    (data_declaration
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      signature: (intersection_type
+        left: (sort
+          (level_expression
+            (level_atom
+              (identifier)))))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (application
+            (identifier)
+            (identifier)))))
+    (data_declaration
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort
+              (level_expression
+                (level_atom
+                  (identifier)))))))
+      signature: (intersection_type
+        left: (sort
+          (level_expression
+            (level_atom
+              (identifier)))))
+      (constructor
+        name: (identifier)
+        type: (intersection_type
+          left: (application
+            (identifier)
+            (identifier)))))))
+
+==================
+succ remains contextual
+==================
+
+val ordinary := succ zero
+val lev: Type (succ u) := Type
+
+---
+
+(source_file
+  (val_declaration
+    name: (identifier)
+    body: (intersection_type
+      left: (application
+        (identifier)
+        (identifier))))
+  (val_declaration
+    name: (identifier)
+    type: (intersection_type
+      left: (sort
+        (level_expression
+          (level_succ
+            (level_atom
+              (identifier))))))
+    body: (intersection_type
+      left: (sort))))
