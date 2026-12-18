@@ -1496,7 +1496,7 @@
       },
       "signature": {
         "multiple": true,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": ".",
@@ -1611,10 +1611,6 @@
         },
         {
           "type": "explicit_type_parameters",
-          "named": true
-        },
-        {
-          "type": "implicit_type_parameters",
           "named": true
         }
       ]
@@ -6116,10 +6112,6 @@
         },
         {
           "type": "explicit_type_parameters",
-          "named": true
-        },
-        {
-          "type": "implicit_type_parameters",
           "named": true
         }
       ]

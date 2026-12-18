@@ -2004,3 +2004,82 @@ typeclass C[A: Type] { fun m(x: A): A; } impl C[Nat] { fun m.{v}(x: A): A := x; 
         left: (identifier))
       body: (intersection_type
         left: (identifier)))))
+
+==================
+fun with explicit and implicit type parameter groups
+==================
+
+fun f[A: Type]{B: Type}(x: A): A := x
+
+---
+
+(source_file
+  (fun_block
+    (fun_declaration
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      (implicit_type_parameters
+        (type_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (sort))))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
+
+==================
+impl method type parameter groups
+==================
+
+typeclass C[A: Type] { fun m(x: A): A; } impl C[Nat] { fun m[B]{n}(x: Nat): Nat := x; }
+
+---
+
+(source_file
+  (typeclass_declaration
+    name: (identifier)
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort))))
+    (class_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))))
+  (impl_declaration
+    name: (identifier)
+    (intersection_type
+      left: (identifier))
+    (impl_method
+      name: (identifier)
+      (explicit_type_parameters
+        (type_binder
+          name: (identifier)))
+      (implicit_type_parameters
+        (type_binder
+          name: (identifier)))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))
