@@ -1933,3 +1933,74 @@ val lev: Type (succ u) := Type
               (identifier))))))
     body: (intersection_type
       left: (sort))))
+
+==================
+typeclass method level parameters
+==================
+
+typeclass C[A: Type] { fun m.{v}(x: A): A; }
+
+---
+
+(source_file
+  (typeclass_declaration
+    name: (identifier)
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort))))
+    (class_method
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier)))))
+
+==================
+impl method level parameters
+==================
+
+typeclass C[A: Type] { fun m(x: A): A; } impl C[Nat] { fun m.{v}(x: A): A := x; }
+
+---
+
+(source_file
+  (typeclass_declaration
+    name: (identifier)
+    (explicit_type_parameters
+      (type_binder
+        name: (identifier)
+        type: (intersection_type
+          left: (sort))))
+    (class_method
+      name: (identifier)
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))))
+  (impl_declaration
+    name: (identifier)
+    (intersection_type
+      left: (identifier))
+    (impl_method
+      name: (identifier)
+      level_parameters: (level_parameters
+        (identifier))
+      (value_parameters
+        (value_binder
+          name: (identifier)
+          type: (intersection_type
+            left: (identifier))))
+      return_type: (intersection_type
+        left: (identifier))
+      body: (intersection_type
+        left: (identifier)))))

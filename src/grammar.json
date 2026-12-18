@@ -1107,8 +1107,12 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_type_parameters"
+              "type": "FIELD",
+              "name": "level_parameters",
+              "content": {
+                "type": "SYMBOL",
+                "name": "level_parameters"
+              }
             },
             {
               "type": "BLANK"
@@ -1259,6 +1263,22 @@
             "type": "SYMBOL",
             "name": "identifier"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "level_parameters",
+              "content": {
+                "type": "SYMBOL",
+                "name": "level_parameters"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "CHOICE",

@@ -1084,6 +1084,16 @@
           }
         ]
       },
+      "level_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "level_parameters",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -1202,17 +1212,9 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
-        {
-          "type": "explicit_type_parameters",
-          "named": true
-        },
-        {
-          "type": "implicit_type_parameters",
-          "named": true
-        },
         {
           "type": "value_parameters",
           "named": true
@@ -2676,6 +2678,16 @@
           },
           {
             "type": "sort",
+            "named": true
+          }
+        ]
+      },
+      "level_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "level_parameters",
             "named": true
           }
         ]
